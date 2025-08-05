@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternSeva Leaderboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+     /* Base Styles */
+:root {
+    --saffron: #FF9933;
+    --white: #FFFFFF;
+    --green: #138808;
+    --navy: #000080;
+    --light-blue: #E6F2FF;
+    --dark-blue: #001A33;
+    --gray: #F5F5F5;
+    --dark-gray: #333333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--gray);
+    color: var(--dark-gray);
+    min-height: 100vh;
+}
+
+/* Header Styles */
+.main-header {
+    background: var(--navy);
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-left h1 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+    background: linear-gradient(90deg, var(--saffron), var(--white), var(--green));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.header-left p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+.main-header nav {
+    display: flex;
+    gap: 20px;
+}
+
+.main-header nav a {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: all 0.3s;
+}
+
+.main-header nav a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.main-header nav a.active {
+    background: var(--saffron);
+    color: var(--navy);
+    font-weight: 600;
+}
+
+.main-header nav i {
+    font-size: 1rem;
+}
+
+/* Main Content Styles */
+main {
+    padding: 30px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.leaderboard-section {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-header h2 {
+    color: var(--navy);
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-header h2 i {
+    color: var(--saffron);
+}
+
+.time-filter {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-filter {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    background: var(--light-blue);
+    color: var(--navy);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.btn-filter:hover {
+    background: rgba(0, 0, 128, 0.1);
+}
+
+.btn-filter.active {
+    background: var(--navy);
+    color: white;
+}
+
+/* Leaderboard Table Styles */
+#leaderboardTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+#leaderboardTable thead {
+    background: var(--navy);
+    color: white;
+}
+
+#leaderboardTable th {
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 600;
+}
+
+#leaderboardTable td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+#leaderboardTable tbody tr:hover {
+    background: rgba(0, 0, 128, 0.05);
+}
+
+#leaderboardTable tbody tr:nth-child(1) {
+    font-weight: bold;
+    color: var(--navy);
+}
+
+#leaderboardTable tbody tr:nth-child(2) {
+    font-weight: 500;
+}
+
+#leaderboardTable tbody tr:nth-child(3) {
+    font-weight: 500;
+}
+
+/* Badge Styles */
+.badge-container {
+    display: flex;
+    gap: 5px;
+}
+
+.badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.gold-badge {
+    background: linear-gradient(135deg, #FFD700, #D4AF37);
+    color: #000;
+}
+
+.silver-badge {
+    background: linear-gradient(135deg, #C0C0C0, #A8A8A8);
+    color: #000;
+}
+
+.bronze-badge {
+    background: linear-gradient(135deg, #CD7F32, #A67C52);
+    color: #000;
+}
+
+/* Footer Styles */
+.leaderboard-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.legend {
+    display: flex;
+    gap: 15px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.btn-view-all {
+    padding: 8px 20px;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-view-all:hover {
+    background: var(--saffron);
+    color: var(--navy);
+}
+
+/* Current User Highlight */
+.current-user-row {
+    background-color: rgba(67, 97, 238, 0.1) !important;
+    border-left: 3px solid var(--navy);
+    font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .time-filter {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .btn-filter {
+        flex: 1;
+        text-align: center;
+    }
+    
+    #leaderboardTable {
+        display: block;
+        overflow-x: auto;
+    }
+    
+    .leaderboard-footer {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 20px 15px;
+    }
+    
+    .leaderboard-section {
+        padding: 15px;
+    }
+    
+    .main-header nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 5px;
+    }
+    
+    .main-header nav a span {
+        display: none;
+    }
+    
+    .main-header nav a {
+        padding: 8px 12px;
+    }
+    
+    .main-header nav i {
+        font-size: 1.2rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="language-toggle">
+        <button class="btn-language" onclick="toggleLanguage()">
+            <i class="fas fa-language"></i> हिंदी
+        </button>
+    </div>
+    
+    <header class="main-header">
+        <div class="header-left">
+            <h1 id="leaderboard-title">InternSeva Leaderboard</h1>
+            <p id="leaderboard-subtitle">Top performing interns this month</p>
+        </div>
+        <nav>
+            <a href="dashboard.html" id="dashboard-link">
+                <i class="fas fa-tachometer-alt"></i> <span>Dashboard</span>
+            </a>
+            <a href="leaderboard.html" class="active" id="leaderboard-link-active">
+                <i class="fas fa-trophy"></i> <span>Leaderboard</span>
+            </a>
+            <a href="#" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> <span id="logout-text">Logout</span>
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="leaderboard-section">
+            <div class="section-header">
+                <h2 id="top-performers-title">
+                    <i class="fas fa-medal"></i> Top Performers
+                </h2>
+                <div class="time-filter">
+                    <button class="btn-filter active" id="monthly-filter">Monthly</button>
+                    <button class="btn-filter" id="quarterly-filter">Quarterly</button>
+                    <button class="btn-filter" id="alltime-filter">All Time</button>
+                </div>
+            </div>
+            
+            <table id="leaderboardTable">
+                <thead>
+                    <tr>
+                        <th id="rank-header">Rank</th>
+                        <th id="name-header">Name</th>
+                        <th id="company-header">Company</th>
+                        <th id="referral-header">Referral Code</th>
+                        <th id="donations-header">Donations Raised</th>
+                        <th id="badges-header">Badges</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Leaderboard data will be populated by JavaScript -->
+                </tbody>
+            </table>
+            
+            <div class="leaderboard-footer">
+                <div class="legend">
+                    <div class="legend-item">
+                        <span class="gold-badge">1</span> Gold
+                    </div>
+                    <div class="legend-item">
+                        <span class="silver-badge">2</span> Silver
+                    </div>
+                    <div class="legend-item">
+                        <span class="bronze-badge">3</span> Bronze
+                    </div>
+                </div>
+                <button class="btn-view-all" id="view-all-btn">View All Interns</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="leaderboard.js"></script>
+    <script>
+        // Language toggle functionality
+        let isHindi = false;
+        
+        function toggleLanguage() {
+            isHindi = !isHindi;
+            updateLanguage();
+        }
+        
+        function updateLanguage() {
+            const elements = {
+                'leaderboard-title': isHindi ? 'इंटर्नसेवा लीडरबोर्ड' : 'InternSeva Leaderboard',
+                'leaderboard-subtitle': isHindi ? 'इस महीने के शीर्ष प्रदर्शन करने वाले इंटर्न' : 'Top performing interns this month',
+                'dashboard-link': isHindi ? 'डैशबोर्ड' : 'Dashboard',
+                'leaderboard-link-active': isHindi ? 'लीडरबोर्ड' : 'Leaderboard',
+                'logout-text': isHindi ? 'लॉग आउट' : 'Logout',
+                'top-performers-title': isHindi ? 'शीर्ष प्रदर्शनकर्ता' : 'Top Performers',
+                'rank-header': isHindi ? 'रैंक' : 'Rank',
+                'name-header': isHindi ? 'नाम' : 'Name',
+                'company-header': isHindi ? 'कंपनी' : 'Company',
+                'referral-header': isHindi ? 'रेफरल कोड' : 'Referral Code',
+                'donations-header': isHindi ? 'जुटाई राशि' : 'Donations Raised',
+                'badges-header': isHindi ? 'बैज' : 'Badges',
+                'monthly-filter': isHindi ? 'मासिक' : 'Monthly',
+                'quarterly-filter': isHindi ? 'तिमाही' : 'Quarterly',
+                'alltime-filter': isHindi ? 'सभी समय' : 'All Time',
+                'view-all-btn': isHindi ? 'सभी इंटर्न देखें' : 'View All Interns'
+            };
+            
+            for (const [id, text] of Object.entries(elements)) {
+                const element = document.getElementById(id);
+                if (element) {
+                    if (element.tagName === 'INPUT') {
+                        element.placeholder = text;
+                    } else {
+                        element.textContent = text;
+                    }
+                }
+            }
+            
+            document.querySelector('.btn-language').textContent = isHindi ? 
+                '<i class="fas fa-language"></i> English' : 
+                '<i class="fas fa-language"></i> हिंदी';
+        }
+        
+        // Time filter functionality
+        document.querySelectorAll('.btn-filter').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                // Here you would typically filter the leaderboard data
+                // For now we'll just show a message
+                const period = this.textContent;
+                alert(`Filtering by ${period} data...`);
+            });
+        });
+    </script>
+</body>
+</html>

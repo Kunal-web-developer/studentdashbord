@@ -1,0 +1,76 @@
+{
+    "currentUser": {
+        "id": 1,
+        "name": "Alex Johnson",
+        "email": "alex.johnson@example.com",
+        "referralCode": "alex2025",
+        "donationsRaised": 1250,
+        "rewards": [
+            {
+                "id": 1,
+                "name": "Bronze Badge",
+                "description": "Earned for raising $500",
+                "unlocked": true,
+                "image": "https://via.placeholder.com/150?text=Bronze"
+            },
+            {
+                "id": 2,
+                "name": "Silver Badge",
+                "description": "Earned for raising $1000",
+                "unlocked": true,
+                "image": "https://via.placeholder.com/150?text=Silver"
+            },
+            {
+                "id": 3,
+                "name": "Gold Badge",
+                "description": "Earned for raising $1500",
+                "unlocked": false,
+                "image": "https://via.placeholder.com/150?text=Gold"
+            },
+            {
+                "id": 4,
+                "name": "Exclusive Swag",
+                "description": "Unlock at $2000",
+                "unlocked": false,
+                "image": "https://via.placeholder.com/150?text=Swag"
+            }
+        ]
+    },
+    "leaderboard": [
+        {
+            "id": 3,
+            "name": "Sam Wilson",
+            "referralCode": "sam2025",
+            "donationsRaised": 2100,
+            "rank": 1
+        },
+        {
+            "id": 2,
+            "name": "Taylor Smith",
+            "referralCode": "taylor2025",
+            "donationsRaised": 1800,
+            "rank": 2
+        },
+        {
+            "id": 1,
+            "name": "Alex Johnson",
+            "referralCode": "alex2025",
+            "donationsRaised": 1250,
+            "rank": 3
+        },
+        {
+            "id": 4,
+            "name": "Jordan Lee",
+            "referralCode": "jordan2025",
+            "donationsRaised": 950,
+            "rank": 4
+        },
+        {
+            "id": 5,
+            "name": "Casey Kim",
+            "referralCode": "casey2025",
+            "donationsRaised": 600,
+            "rank": 5
+        }
+    ]
+}

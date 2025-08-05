@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternSeva - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .language-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        .btn-language {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid white;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="language-toggle">
+            <button class="btn-language" onclick="toggleLanguage()">
+                <i class="fas fa-language"></i> हिंदी
+            </button>
+        </div>
+        
+        <div class="auth-card">
+            <div class="auth-header">
+                <img src="https://via.placeholder.com/100x100?text=InternSeva" alt="Logo" class="logo">
+                <h1 id="welcome-text">Welcome to InternSeva!</h1>
+                <p id="subtitle-text">Sign in to access your internship dashboard</p>
+            </div>
+            
+            <div class="tabs">
+                <button class="tab active" onclick="openTab('login')" id="login-tab">Login</button>
+                <button class="tab" onclick="openTab('signup')" id="signup-tab">Sign Up</button>
+            </div>
+            
+            <div id="login" class="tab-content active">
+                <form id="loginForm" class="auth-form">
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="loginEmail" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                    </div>
+                    <div class="demo-credentials">
+                        <p><strong>Demo Account:</strong></p>
+                        <p>Email: rahul@internseva.com</p>
+                        <p>Password: password123</p>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> <span id="login-btn-text">Login</span>
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    <p id="no-account-text">Don't have an account? <a href="#" onclick="openTab('signup')" id="signup-link">Sign up</a></p>
+                    <button id="demoLoginBtn" class="btn btn-outline">
+                        <i class="fas fa-user-secret"></i> <span id="demo-btn-text">Try Demo Account</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="signup" class="tab-content">
+                <form id="signupForm" class="auth-form">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="signupName" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="signupEmail" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="signupPassword" placeholder="Password (min 6 characters)" required minlength="6">
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-building"></i>
+                        <input type="text" id="signupCompany" placeholder="Company/University">
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> <span id="signup-btn-text">Sign Up</span>
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    <p id="have-account-text">Already have an account? <a href="#" onclick="openTab('login')" id="login-link">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        // Language toggle functionality
+        let isHindi = false;
+        
+        function toggleLanguage() {
+            isHindi = !isHindi;
+            updateLanguage();
+        }
+        
+        function updateLanguage() {
+            const elements = {
+                'welcome-text': isHindi ? 'InternSeva में आपका स्वागत है!' : 'Welcome to InternSeva!',
+                'subtitle-text': isHindi ? 'अपने इंटर्नशिप डैशबोर्ड तक पहुंचने के लिए साइन इन करें' : 'Sign in to access your internship dashboard',
+                'login-tab': isHindi ? 'लॉग इन' : 'Login',
+                'signup-tab': isHindi ? 'साइन अप' : 'Sign Up',
+                'login-btn-text': isHindi ? 'लॉग इन' : 'Login',
+                'no-account-text': isHindi ? 'खाता नहीं है? ' : 'Don\'t have an account? ',
+                'signup-link': isHindi ? 'साइन अप' : 'Sign up',
+                'demo-btn-text': isHindi ? 'डेमो अकाउंट आज़माएं' : 'Try Demo Account',
+                'signup-btn-text': isHindi ? 'साइन अप' : 'Sign Up',
+                'have-account-text': isHindi ? 'पहले से खाता है? ' : 'Already have an account? ',
+                'login-link': isHindi ? 'लॉग इन' : 'Login'
+            };
+            
+            for (const [id, text] of Object.entries(elements)) {
+                const element = document.getElementById(id);
+                if (element) {
+                    if (element.tagName === 'INPUT') {
+                        element.placeholder = text;
+                    } else {
+                        element.textContent = text;
+                    }
+                }
+            }
+            
+            document.querySelector('.btn-language').textContent = isHindi ? 
+                '<i class="fas fa-language"></i> English' : 
+                '<i class="fas fa-language"></i> हिंदी';
+        }
+    </script>
+</body>
+</html>
